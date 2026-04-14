@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thia & Nicole Laundry - Login</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="toast.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #1766ff;
+  --bg-light: rgba(255, 255, 255, 0.15);
+  --border-light: rgba(255, 255, 255, 0.3);
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --success: #10b981;
+  --muted: #6b7280;
+}
+
+* { box-sizing: border-box; font-family: "Inter", system-ui, sans-serif; }
+
+body {
+  margin: 0;
+  background: url('https://images.unsplash.com/photo-1696546761269-a8f9d2b80512?fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE4fHx8ZW58MHx8fHx8&ixlib=rb-4.1.0&q=60&w=3000') no-repeat center/cover fixed;
+  overflow-x: hidden;
+  position: relative;
+  color: #111;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(120deg, rgba(0,0,0,0.4), rgba(23,102,255,0.2));
+  z-index: 0;
+}
+
+/* Floating Bubbles */
+.floating-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(174, 200, 226, 0.416);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(31,31,31,0.2);
+  pointer-events: none;
+  animation: floatBubble linear infinite alternate;
+  z-index: 1;
+}
+
+@keyframes floatBubble {
+  0% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(-40px) translateX(20px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0.7; }
+}
+
+.bubble1{width:120px;height:120px;top:10%;left:8%;animation:floatBubble 8s ease-in-out infinite;}
+.bubble2{width:200px;height:200px;bottom:25%;left:12%;animation:floatBubble 5s ease-in-out infinite 2s;}
+.bubble3{width:90px;height:90px;top:5%;left:75%;animation:floatBubble 6s ease-in-out infinite 2s;}
+.bubble4{width:150px;height:150px;bottom:20%;right:20%;animation:floatBubble 10s ease-in-out infinite 4s;}
+.bubble5{width:180px;height:180px;bottom:2%;left:8%;animation:floatBubble 7s ease-in-out infinite 4s;}
+.bubble6{width:100px;height:100px;top:50%;right:5%;animation:floatBubble 9s ease-in-out infinite 3s;}
+.bubble7{width:130px;height:130px;bottom:8%;right:8%;animation:floatBubble 3s ease-in-out infinite 3s;}
+.bubble8{width:160px;height:160px;top:38%;left:55%;animation:floatBubble 3s ease-in-out infinite 3s;}
+.bubble9{width:110px;height:110px;top:18%;left:20%;animation:floatBubble 5s ease-in-out infinite 3s;}
+.bubble10{width:140px;height:140px;bottom:15%;left:65%;animation:floatBubble 2s ease-in-out infinite 2s;}
+.bubble11{width:170px;height:170px;bottom:0%;right:60%;animation:floatBubble 3s ease-in-out infinite 1s;}
+.bubble12{width:100px;height:100px;bottom:0%;left:25%;animation:floatBubble 8s ease-in-out infinite 4s;}
+.bubble13{width:190px;height:190px;top:4%;right:5%;animation:floatBubble 6s ease-in-out infinite 2s;}
+.bubble14{width:80px;height:80px;top:60%;left:30%;animation:floatBubble 5s ease-in-out infinite 5s;}
+.bubble15{width:150px;height:150px;bottom:90%;right:45%;animation:floatBubble 3s ease-in-out infinite 2s;}
+
+/* Layout */
+.app {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  z-index: 5;
+  position: relative;
+  padding: 20px;
+}
+
+.auth-container {
+  display: flex;
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: 25px;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  width: 900px;
+  max-width: 100%;
+}
+
+.auth-side {
+  flex: 1;
+  background: linear-gradient(160deg, rgba(23,102,255,0.8), rgba(0,0,0,0.3));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+  text-align: center;
+  padding: 40px;
+}
+
+.auth-side h1 { font-size: 2.4rem; margin-bottom: 10px; }
+.auth-side p { font-size: 1rem; color: rgba(255,255,255,0.8); }
+
+.auth-card {
+  position: relative;
+  flex: 1.2;
+  background: rgba(255,255,255,0.9);
+  padding: 40px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.card {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.5s ease;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+}
+
+.active-form {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+}
+
+h2 { text-align: center; margin-bottom: 20px; color: #333; }
+
+/* Input fields */
+.field {
+  margin-bottom: 15px;
+  position: relative;
+}
+.field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 5px;
+}
+.field input {
+  width: 100%;
+  padding: 13px 45px 13px 15px;
+  border-radius: 10px;
+  border: 1.8px solid #e5e7eb;
+  font-size: 15px;
+  transition: all 0.3s;
+  background: white;
+}
+.field input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 5px rgba(23,102,255,0.2);
+  outline: none;
+}
+
+.password-field-wrapper i {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.password-field-wrapper i:hover { color: var(--primary); }
+
+.error-msg { 
+  display:none; 
+  font-size:12px; 
+  color:var(--danger); 
+  margin-top:4px;
+  font-weight: 500;
+}
+.field.error .error-msg { display:block; }
+.field.error input { 
+  border-color: var(--danger); 
+  background: #fee2e2; 
+  animation: shakeInput 0.3s ease;
+}
+
+@keyframes shakeInput {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+/* Login Attempts UI */
+.login-attempts {
+  background: linear-gradient(135deg, var(--warning), #f59e0b);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 15px 0;
+  text-align: center;
+  display: none;
+  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.login-attempts.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+.login-attempts.locked {
+  background: linear-gradient(135deg, var(--danger), #dc2626);
+  box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+}
+
+.attempts-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.attempts-progress {
+  height: 100%;
+  background: white;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.lockout-timer {
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  margin-top: 4px;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Lockout Screen */
+.lockout-screen {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.lockout-icon {
+  font-size: 64px;
+  color: var(--danger);
+  margin-bottom: 20px;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.lockout-countdown {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--danger);
+  margin: 20px 0;
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.lockout-message {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  border: none;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--primary), #0d5eff);
+  color: #fff;
+  box-shadow: 0 6px 15px rgba(23,102,255,0.3);
+}
+.btn.primary:hover:not(:disabled) { 
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(23,102,255,0.4);
+}
+.btn.primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn.alt {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  margin-top: 10px;
+}
+.btn.alt:hover { background: var(--primary); color: #fff; }
+
+.terms { 
+  font-size:12px; 
+  text-align:center; 
+  color:var(--muted); 
+  margin-top:20px; 
+}
+.terms a { 
+  color:var(--primary); 
+  text-decoration:none; 
+  font-weight:500; 
+}
+.terms a:hover { text-decoration:underline; }
+
+.forgot-password {
+  text-align: center;
+  margin-top: 20px;
+}
+.forgot-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+/* Password Strength Meter */
+.strength-meter {
+  height: 6px;
+  width: 100%;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease, background-color 0.3s ease;
+  border-radius: 4px;
+}
+.strength-text {
+  font-size: 12px;
+  margin-top: 4px;
+  text-align: right;
+  font-weight: 600;
+  min-height: 16px;
+  color: var(--muted);
+}
+
+/* Loading spinner */
+.btn-loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.btn-loading::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media(max-width:800px){
+  .auth-container{flex-direction:column;}
+  .auth-side{display:none;}
+  .auth-card{width:100%;padding:30px;}
+  .lockout-countdown{font-size:36px;}
+}
+</style>
+</head>
+
+<body>
+<!-- Floating bubbles -->
+<div class="floating-bubble bubble1"></div><div class="floating-bubble bubble2"></div>
+<div class="floating-bubble bubble3"></div><div class="floating-bubble bubble4"></div>
+<div class="floating-bubble bubble5"></div><div class="floating-bubble bubble6"></div>
+<div class="floating-bubble bubble7"></div><div class="floating-bubble bubble8"></div>
+<div class="floating-bubble bubble9"></div><div class="floating-bubble bubble10"></div>
+<div class="floating-bubble bubble11"></div><div class="floating-bubble bubble12"></div>
+<div class="floating-bubble bubble13"></div><div class="floating-bubble bubble14"></div>
+<div class="floating-bubble bubble15"></div>
+
+<div class="app">
+  <div class="auth-container" data-aos="zoom-in">
+    <div class="auth-side">
+      <h1>Thia & Nicole Laundry</h1>
+      <p>Fresh. Clean. Trusted Laundry Services.<br>Sign in securely with advanced protection.</p>
+    </div>
+
+    <div class="auth-card">
+      <!-- Sign In Screen -->
+      <div id="signin-screen" class="card active-form">
+        <h2><i class="fas fa-sign-in-alt"></i> Sign In</h2>
+        
+        <!-- Login Attempts Display -->
+        <div id="login-attempts" class="login-attempts">
+          <div id="attempts-text"></div>
+          <div class="attempts-bar">
+            <div id="attempts-progress" class="attempts-progress"></div>
+          </div>
+          <div id="lockout-timer" class="lockout-timer"></div>
+        </div>
+
+        <!-- Lockout Screen -->
+        <div id="lockout-screen" class="lockout-screen" style="display:none;">
+          <div class="lockout-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <div class="lockout-countdown" id="countdown">05:00</div>
+          <div class="lockout-message">
+            Account temporarily locked for security.<br>
+            <strong>Correct password will unlock immediately!</strong>
+          </div>
+        </div>
+
+        <div id="login-form">
+          <div class="field">
+            <label>Email</label>
+            <input id="signin-email" type="email" placeholder="email@gmail.com">
+            <div class="error-msg">Enter your email</div>
+          </div>
+          <div class="field password-field-wrapper">
+            <label>Password</label>
+            <input id="signin-password" type="password" placeholder="Password">
+            <i class="toggle-password fas fa-eye"></i>
+            <div class="error-msg">Enter your password</div>
+          </div>
+          <button class="btn primary" id="signin-btn">
+            <i class="fas fa-arrow-right"></i> Login
+          </button>
+        </div>
+
+        <div class="forgot-password">
+          <a href="#" class="forgot-link" id="forgot-password-link">
+            <i class="fas fa-key"></i> Forgot Password?
+          </a>
+        </div>
+        <button class="btn alt" id="show-create">Create Account</button>
+      </div>
+
+      <!-- Create Account Screen -->
+      <div id="create-screen" class="card">
+        <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+        <div class="field">
+          <label>First Name</label>
+          <input id="first-name" placeholder="Juan">
+          <div class="error-msg">Required</div>
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input id="last-name" placeholder="Dela Cruz">
+          <div class="error-msg">Required</div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="create-email" type="email" placeholder="email@gmail.com">
+          <div class="error-msg">Must be a valid email</div>
+        </div>
+        <div class="field password-field-wrapper">
+          <label>Password</label>
+                    <input id="create-password" type="password" placeholder="Enter Password" maxlength="15">
+          <i class="toggle-password fas fa-eye"></i>
+          <div class="strength-meter">
+            <div class="strength-bar" id="strength-bar"></div>
+          </div>
+          <div class="strength-text" id="strength-text"></div>
+          <div class="error-msg">8-15 chars: Upper, Lower, Number, Special</div>
+        </div>
+        <div class="field password-field-wrapper">
+          <label>Re-enter Password</label>
+          <input id="re-password" type="password" placeholder="Re-enter Password">
+          <i class="toggle-password fas fa-eye"></i>
+          <div class="error-msg">Passwords do not match</div>
+        </div>
+        <div class="field">
+          <label>Mobile#</label>
+          <input id="contact" placeholder="Enter contact number">
+          <div class="error-msg">Required</div>
+        </div>
+        <div class="field">
+          <label>Address</label>
+          <input id="address" placeholder="Enter your address">
+        </div>
+        <button class="btn primary" id="create-btn">Create & Login</button>
+        <button class="btn alt" id="back-btn">Back to Login</button>
+        <div class="terms">By creating an account, you agree to our Terms and Privacy Policy.</div>
+      </div>
+
+      <!-- Forgot Password Screen -->
+      <div id="forgot-screen" class="card">
+        <h2><i class="fas fa-key"></i> Reset Password</h2>
+        <p style="text-align:center;color:#666;margin-bottom:25px;">Enter your email to receive reset instructions</p>
+        <div class="field">
+          <label>Email</label>
+          <input id="forgot-email" type="email" placeholder="your@email.com">
+          <div class="error-msg">Enter your registered email</div>
+        </div>
+        <button class="btn primary" id="send-reset-btn">Send Reset Link</button>
+        <button class="btn alt" id="back-login">Back to Login</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="toast.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+
+  // Screen Management
+  const screens = {
+    signin: document.getElementById('signin-screen'),
+    create: document.getElementById('create-screen'),
+    forgot: document.getElementById('forgot-screen')
+  };
+
+  function showScreen(screenName) {
+    Object.values(screens).forEach(screen => {
+      screen.classList.remove('active-form');
+    });
+    screens[screenName].classList.add('active-form');
+  }
+
+  // Navigation
+  document.getElementById('show-create').addEventListener('click', () => showScreen('create'));
+  document.getElementById('back-btn').addEventListener('click', () => showScreen('signin'));
+  document.getElementById('forgot-password-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    showScreen('forgot');
+  });
+  document.getElementById('back-login').addEventListener('click', () => showScreen('signin'));
+
+  // Password Toggle
+  document.querySelectorAll('.toggle-password').forEach(icon => {
+    icon.addEventListener('click', function() {
+      const input = this.previousElementSibling;
+      if (input.tagName === 'INPUT') {
+        if (input.type === 'password') {
+          input.type = 'text';
+          this.classList.remove('fa-eye');
+          this.classList.add('fa-eye-slash');
+        } else {
+          input.type = 'password';
+          this.classList.remove('fa-eye-slash');
+          this.classList.add('fa-eye');
+        }
+      }
+    });
+  });
+
+  // Error Handling
+  function showFieldError(field) {
+    field.classList.add('error');
+    setTimeout(() => field.classList.remove('error'), 4000);
+  }
+
+  function clearErrors() {
+    document.querySelectorAll('.field').forEach(f => f.classList.remove('error'));
+  }
+
+  // Password Strength Meter
+  const createPasswordInput = document.getElementById('create-password');
+  const strengthBar = document.getElementById('strength-bar');
+  const strengthText = document.getElementById('strength-text');
+
+  createPasswordInput.addEventListener('input', function() {
+    const password = this.value;
+    let strength = 0;
+    
+    if (password.length >= 8) strength++;
+    if (password.length >= 12) strength++; 
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+    const percentage = (Math.min(strength, 6) / 6) * 100;
+    strengthBar.style.width = percentage + '%';
+
+    if (password.length === 0) {
+      strengthBar.style.backgroundColor = 'transparent';
+      strengthText.textContent = '';
+    } else if (strength <= 2) {
+      strengthBar.style.backgroundColor = 'var(--danger)';
+      strengthText.textContent = 'Weak';
+      strengthText.style.color = 'var(--danger)';
+    } else if (strength <= 4) {
+      strengthBar.style.backgroundColor = 'var(--warning)';
+      strengthText.textContent = 'Medium';
+      strengthText.style.color = 'var(--warning)';
+    } else {
+      strengthBar.style.backgroundColor = 'var(--success)';
+      strengthText.textContent = 'Strong';
+      strengthText.style.color = 'var(--success)';
+    }
+  });
+
+  // LOGIN FUNCTIONALITY
+  let loginAttempts = 0;
+  let isLocked = false;
+  let lockoutEndTime = 0;
+
+  const signinBtn = document.getElementById('signin-btn');
+  const signinEmail = document.getElementById('signin-email');
+  const signinPassword = document.getElementById('signin-password');
+  const loginAttemptsEl = document.getElementById('login-attempts');
+  const attemptsTextEl = document.getElementById('attempts-text');
+  const attemptsProgressEl = document.getElementById('attempts-progress');
+  const lockoutTimerEl = document.getElementById('lockout-timer');
+  const lockoutScreenEl = document.getElementById('lockout-screen');
+  const loginFormEl = document.getElementById('login-form');
+
+  signinBtn.addEventListener('click', async () => {
+    clearErrors();
+    
+    const email = signinEmail.value.trim();
+    const password = signinPassword.value;
+    
+    if (!email || !password) {
+      if (!email) showFieldError(signinEmail.parentElement);
+      if (!password) showFieldError(signinPassword.parentElement);
+      return;
+    }
+
+    signinBtn.disabled = true;
+    signinBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Logging in...';
+
+    try {
+      const response = await fetch('login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        // JWT + Role-based storage
+        localStorage.setItem('user', JSON.stringify(data.user));
+        localStorage.setItem('jwt_token', data.token);
+        showSuccess(`Welcome back, ${data.user.firstName}!`);
+        
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1500);
+      } else {
+        // Handle login attempts
+        if (data.locked) {
+          isLocked = true;
+          lockoutEndTime = Date.now() + (5 * 60 * 1000); // 5 minutes
+          startLockoutCountdown();
+        } else if (data.attempts) {
+          loginAttempts = data.attempts;
+          updateAttemptsUI(data.attempts, 5);
+        }
+        
+        showError(data.message);
+      }
+    } catch (error) {
+      showError('Connection error. Please try again.');
+    } finally {
+      signinBtn.disabled = false;
+      signinBtn.innerHTML = '<i class="fas fa-arrow-right"></i> Login';
+    }
+  });
+
+  // Lockout Countdown
+  function startLockoutCountdown() {
+    lockoutScreenEl.style.display = 'block';
+    loginFormEl.style.display = 'none';
+    loginAttemptsEl.classList.add('locked', 'show');
+    
+    const countdownEl = document.getElementById('countdown');
+    const timer = setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((lockoutEndTime - Date.now()) / 1000));
+      const minutes = Math.floor(remaining / 60);
+      const seconds = remaining % 60;
+      
+      countdownEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      if (remaining === 0) {
+        clearInterval(timer);
+        resetLockout();
+      }
+    }, 1000);
+  }
+
+  function resetLockout() {
+    isLocked = false;
+    lockoutEndTime = 0;
+    loginAttempts = 0;
+    lockoutScreenEl.style.display = 'none';
+    loginFormEl.style.display = 'block';
+    loginAttemptsEl.classList.remove('show', 'locked');
+  }
+
+  function updateAttemptsUI(attempts, max) {
+    loginAttemptsEl.classList.add('show');
+    attemptsTextEl.textContent = `${attempts}/${max} attempts used`;
+    attemptsProgressEl.style.width = `${(attempts / max) * 100}%`;
+  }
+
+  // Forgot Password
+  document.getElementById('send-reset-btn').addEventListener('click', async () => {
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email) {
+      showFieldError(document.getElementById('forgot-email').parentElement);
+      return;
+    }
+
+    const btn = document.getElementById('send-reset-btn');
+    const originalText = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+    try {
+      const response = await fetch('forgot-password.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email })
+      });
+      const data = await response.json();
+      
+      if (data.success) {
+        showSuccess('Reset instructions sent! Check your email (or console)');
+        console.log('Demo Reset Token Generated - In production, email would be sent');
+      } else {
+        showError(data.message);
+      }
+    } catch (error) {
+      showError('Connection error');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+    }
+  });
+
+  // REGISTER FUNCTIONALITY (keeping your existing code)
+  const createBtn = document.getElementById('create-btn');
+  const firstName = document.getElementById('first-name');
+  const lastName = document.getElementById('last-name');
+  const createEmail = document.getElementById('create-email');
+  const createPassword = document.getElementById('create-password');
+  const rePassword = document.getElementById('re-password');
+  const contact = document.getElementById('contact');
+  const address = document.getElementById('address');
+
+  createBtn.addEventListener('click', async () => {
+    clearErrors();
+
+    const fname = firstName.value.trim();
+    const lname = lastName.value.trim();
+    const email = createEmail.value.trim();
+    const password = createPassword.value;
+    const confirmPassword = rePassword.value;
+    const contactNum = contact.value.trim();
+    const addr = address.value.trim();
+
+    let hasError = false;
+
+    if (!fname) { showFieldError(firstName.parentElement); hasError = true; }
+    if (!lname) { showFieldError(lastName.parentElement); hasError = true; }
+    if (!email || !email.includes('@')) { showFieldError(createEmail.parentElement); hasError = true; }
+    
+    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasNum = /[0-9]/.test(password);
+    const hasSpecial = /[^A-Za-z0-9]/.test(password);
+    
+    if (password.length < 8 || !hasUpper || !hasLower || !hasNum || !hasSpecial) {
+        showFieldError(createPassword.parentElement);
+        hasError = true;
+    }
+    
+    if (password !== confirmPassword) { showFieldError(rePassword.parentElement); hasError = true; }
+    if (!contactNum) { showFieldError(contact.parentElement); hasError = true; }
+
+    if (hasError) return;
+
+    createBtn.classList.add('btn-loading');
+    createBtn.textContent = 'Creating Account...';
+
+    try {
+        const response = await fetch('register.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                firstName: fname,
+                lastName: lname,
+                email: email,
+                password: password,
+                confirmPassword: confirmPassword,
+                contact: contactNum,
+                address: addr
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            localStorage.setItem('user', JSON.stringify(data.user));
+            localStorage.setItem('jwt_token', data.token);
+            
+            showSuccess(`Welcome ${data.user.firstName}! Redirecting to dashboard...`);
+            
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+            
+        } else {
+            showError(data.message);
+        }
+      } catch (error) {
+          showError('Connection error. Try again.');
+          console.error('Register error:', error);
+      } finally {
+          createBtn.classList.remove('btn-loading');
+          createBtn.textContent = 'Create & Login';
+      }
+  });
+
+  // Enter key support
+  document.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      if (screens.signin.classList.contains('active-form') && !isLocked) {
+        signinBtn.click();
+      } else if (screens.create.classList.contains('active-form')) {
+        createBtn.click();
+      }
+    }
+  });
+</script>
+</body>
+</html>
